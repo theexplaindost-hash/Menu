@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Corner Menu</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+* {box-sizing:border-box}
+body {margin:0;font-family:Arial,sans-serif;background:#fffaf3;color:#242424}
+header {background:#171717;color:white;padding:35px 20px;text-align:center}
+header h1 {font-size:32px;margin:0 0 8px}
+header p {color:#ccc;margin:0}
+.container {max-width:750px;margin:auto;padding:22px}
+h2 {margin:10px 0 20px}
+.menu {display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.item {background:white;border-radius:16px;overflow:hidden;box-shadow:0 3px 15px #00000012}
+.item img {width:100%;height:145px;object-fit:cover}
+.details {padding:14px}
+.details h3 {margin:0 0 8px}
+.price {color:#e65b20;font-weight:bold}
+.qr-section {margin-top:35px;background:#171717;color:white;padding:25px;border-radius:18px;text-align:center}
+input {width:100%;padding:13px;border:0;border-radius:8px;margin:10px 0}
+button {padding:12px 20px;border:0;border-radius:8px;background:#f5a623;font-weight:bold;cursor:pointer}
+#qrcode {display:flex;justify-content:center;background:white;padding:15px;margin:20px auto;width:max-content;border-radius:10px}
+footer {text-align:center;padding:25px;color:#777}
+@media(max-width:400px) {.menu {gap:10px}.item img {height:115px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🍔 FOOD CORNER</h1>
+  <p>Good Food. Good Mood.</p>
+</header>
+<div class="container">
+  <h2>🍽️ Our Menu</h2>
+  <div class="menu">
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=500" alt="Chowmein">
+      <div class="details"><h3>🍜 Chowmein</h3><p>Delicious street-style noodles.</p><div class="price">₹50 onwards</div></div>
+    </div>
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?w=500" alt="Momos">
+      <div class="details"><h3>🥟 Momo</h3><p>Soft momos with spicy chutney.</p><div class="price">₹50 onwards</div></div>
+    </div>
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500" alt="Chilli">
+      <div class="details"><h3>🌶️ Chilli</h3><p>Spicy and tasty street food.</p><div class="price">₹60 onwards</div></div>
+    </div>
+    <div class="item">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Burger">
+      <div class="details"><h3>🍔 Burger</h3><p>Fresh and delicious burger.</p><div class="price">₹40 onwards</div></div>
+    </div>
+  </div>
+  <div class="qr-section">
+    <h2>📱 Scan Our Menu</h2>
+    <p>Scan this QR code to open our food menu.</p>
+    <input id="menuURL" type="url" placeholder="Paste your published menu URL">
+    <button onclick="generateQR()">Generate QR Code</button>
+    <div id="qrcode"></div>
+    <p style="font-size:12px;color:#bbb">Publish this page online first. Then enter its public URL here.</p>
+  </div>
+</div>
+<footer>Made with ❤️ | FOOD CORNER</footer>
+<script>
+function generateQR() {
+  const url = document.getElementById("menuURL").value.trim();
+  const qr = document.getElementById("qrcode");
+  qr.innerHTML = "";
+  if (!url || !/^https?:\/\//i.test(url)) {
+    alert("Please enter a valid published website URL.");
+    return;
+  }
+  new QRCode(qr, {
+    text: url,
+    width: 200,
+    height: 200,
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+</script>
+</body>
+</html>
